@@ -609,7 +609,7 @@ async function start() {
     res.sendFile(path.join(__dirname, "../dist/index.html"));
   });
   
-  const host = process.env.API_HOST || "127.0.0.1";
+  const host = process.env.API_HOST || "0.0.0.0";
   app.listen(port, host, () => console.log(`Cravix API listening on http://${host}:${port}`));
 }
 
