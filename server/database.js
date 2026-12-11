@@ -5,20 +5,24 @@ export function createDatabasePool(connectionString) {
     throw new Error("DATABASE_URL is required");
   }
   
-  // For Render/cloud environments with self-signed certs, disable certificate verification
-  // Remove Windows file paths from connection string (they won't work on Linux)
+  // For Render/cloud deployments with self-signed certs
+  // Remove all SSL/certificate parameters from connection string
   let cleanedUrl = connectionString;
-  if (cleanedUrl.includes("sslrootcert=")) {
-    // Remove the sslrootcert parameter - it contains Windows paths that won't work on Render
-    cleanedUrl = cleanedUrl.replace(/&sslrootcert=[^&]*/, "").replace(/\?sslrootcert=[^&]*/, "?");
-    cleanedUrl = cleanedUrl.replace(/\?$/, ""); // Remove trailing ?
-  }
+  
+  // Remove sslrootcert parameter (Windows file paths)
+  cleanedUrl = cleanedUrl.replace(/[&?]sslrootcert=[^&]*/g, "");
+  
+  // Remove sslmode parameter (will cause certificate verification issues)
+  cleanedUrl = cleanedUrl.replace(/[&?]sslmode=[^&]*/g, "");
+  
+  // Clean up any trailing ? or &
+  cleanedUrl = cleanedUrl.replace(/[&?]$/, "");
+  
+  // Add simple sslmode=disable to avoid certificate verification
+  const separator = cleanedUrl.includes("?") ? "&" : "?";
+  cleanedUrl = cleanedUrl + separator + "sslmode=disable";
   
   const config = { connectionString: cleanedUrl };
-  
-  // Always disable SSL verification for self-signed certificates
-  // This is safe for private database connections
-  config.ssl = { rejectUnauthorized: false };
   
   const pool = new Pool(config);
   pool.on("error", (error) => {
