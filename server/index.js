@@ -605,7 +605,7 @@ async function start() {
   });
 
   // SPA fallback - serve index.html for non-API routes
-  app.get("*", (_req, res) => {
+  app.get(/^(?!\/api\/).*/, (_req, res) => {
     res.sendFile(path.join(__dirname, "../dist/index.html"));
   });
   
