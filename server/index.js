@@ -43,6 +43,9 @@ app.use(helmet());
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(apiLimiter);
 
+// Serve static frontend files
+app.use(express.static(path.join(__dirname, "../dist")));
+
 // Request logging middleware
 app.use((req, res, next) => {
   if (req.path.includes('/auth/')) {
@@ -599,6 +602,11 @@ async function start() {
       stack: error.stack,
     });
     res.status(error.status || 500).json({ error: error.message || "Internal server error" });
+  });
+
+  // SPA fallback - serve index.html for non-API routes
+  app.get("*", (_req, res) => {
+    res.sendFile(path.join(__dirname, "../dist/index.html"));
   });
   
   const host = process.env.API_HOST || "127.0.0.1";
