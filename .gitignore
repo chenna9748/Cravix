@@ -1,0 +1,11 @@
+# Legacy view images are not used; review permissions before adding them to a public release.
+b3-seat-view.jpeg
+f6-seat-view.jpeg
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+firebase-service-account.json
+*-firebase-adminsdk-*.json

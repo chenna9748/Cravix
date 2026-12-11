@@ -1,0 +1,44 @@
+{
+  "name": "cravix",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "api": "nodemon --watch server --watch src --watch public --watch index.html --watch vite.config.js --watch package.json --watch .env.local --watch .env --ext \"*\" --exec \"node server/index.js\"",
+    "api:start": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:api": "node --test server/api.test.js server/owner.test.js server/payment.test.js server/offers.test.js",
+    "postinstall": "prisma skills sync || exit 0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.1188.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1",
+    "razorpay": "^2.9.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "twilio": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "nodemon": "^3.1.10",
+    "prisma": "^8.0.0-rc.36",
+    "vite": "^6.3.5"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}
