@@ -20,7 +20,7 @@
 ### Customer Login Page
 - ✅ **Status:** Fully functional
 - ✅ **UI:** Clean, responsive design with:
-  - Cravix logo and branding
+  - Cravixe logo and branding
   - Login/Sign up tabs
   - Mobile number input field (+91 country code)
   - "Send login code" call-to-action button

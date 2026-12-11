@@ -1,4 +1,4 @@
-# Cravix
+# Cravixe
 
 A mobile-first campus food-ordering app built with React, Vite, Express and PostgreSQL. Profiles, restaurants, menus, offers and orders are stored by the backend; the cart remains local to the browser.
 

@@ -85,7 +85,7 @@ export default function OwnerLayout() {
   const orders = data?.orders.filter((order) => order.restaurantId === selectedId) || [];
   return <div className="owner-shell">
     <aside className="owner-sidebar">
-      <Link to="/restaurant/dashboard" className="owner-logo"><span className="brand-icon"><img src="/cravix-logo.jpeg" alt="" /></span><span>Cravix<small>RESTAURANT PARTNER</small></span></Link>
+      <Link to="/restaurant/dashboard" className="owner-logo"><span className="brand-icon"><img src="/cravix-logo.jpeg" alt="" /></span><span>Cravixe<small>RESTAURANT PARTNER</small></span></Link>
       <nav className="owner-nav" aria-label="Restaurant navigation">{links.map(([path, label]) => <NavLink key={path} to={`/restaurant/${path}`}>{label}</NavLink>)}</nav>
       <div className="owner-sidebar-bottom"><Link to="/restaurants">Customer view ↗</Link><button type="button" onClick={logout}>Sign out</button>{access.admin && <Link to="/admin">Admin dashboard ↗</Link>}</div>
     </aside>

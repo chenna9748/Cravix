@@ -24,14 +24,14 @@ export default function AdminPayouts() {
   }, []);
 
   async function resolve(request, status) {
-    if (status === "paid" && !window.confirm("Only mark this request paid after verifying funds and completing the transfer outside Cravix. No transfer will be made here. Continue?")) return;
+    if (status === "paid" && !window.confirm("Only mark this request paid after verifying funds and completing the transfer outside Cravixe. No transfer will be made here. Continue?")) return;
     setBusy(true);
     setError("");
     setMessage("");
     try {
       await apiRequest(`/admin/payouts/${encodeURIComponent(request.id)}`, { method: "PATCH", body: { status } });
       setRequests((current) => current.map((entry) => entry.id === request.id ? { ...entry, status } : entry));
-      setMessage(status === "paid" ? "Request marked paid; no transfer was made by Cravix." : "Request rejected.");
+      setMessage(status === "paid" ? "Request marked paid; no transfer was made by Cravixe." : "Request rejected.");
       try { await refresh(); } catch (err) { setError(`Decision saved, but the list could not be refreshed: ${err.message}`); }
     } catch (err) {
       setError(err.message);
@@ -42,7 +42,7 @@ export default function AdminPayouts() {
 
   return <section className="dashboard-section">
     <div className="dashboard-section-heading"><div><p className="eyebrow">MANUAL REVIEW</p><h2>Payout requests</h2></div><button className="outline-button" type="button" onClick={() => refresh().catch((err) => setError(err.message))}>Refresh</button></div>
-    <p className="payout-note">Verify actual settled funds, prior payouts and bank details with the restaurant before paying outside Cravix. Test payments are not real funds. Marking a request paid only records your decision; it does not transfer money.</p>
+    <p className="payout-note">Verify actual settled funds, prior payouts and bank details with the restaurant before paying outside Cravixe. Test payments are not real funds. Marking a request paid only records your decision; it does not transfer money.</p>
     {error && <p className="login-error" role="alert">{error}</p>}
     {message && <p role="status">{message}</p>}
     {!requests ? <div className="dashboard-empty">{error ? "Unable to load payout requests." : "Loading payout requests..."}</div>

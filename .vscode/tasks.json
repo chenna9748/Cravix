@@ -2,7 +2,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Start Cravix API",
+			"label": "Start Cravixe API",
 			"type": "shell",
 			"command": "npm run api",
 			"isBackground": true,

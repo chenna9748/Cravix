@@ -182,7 +182,7 @@ app.post("/api/payments/razorpay/webhook", express.raw({ type: "application/json
 app.use(express.json({ limit: "64kb" }));
 
 app.get("/", (_req, res) => {
-  res.json({ status: "Cravix API running", uptime: process.uptime() });
+  res.json({ status: "Cravixe API running", uptime: process.uptime() });
 });
 
 app.get("/api/health", endpoint(async (_req, res) => {
@@ -610,12 +610,12 @@ async function start() {
   });
   
   const host = process.env.API_HOST || "0.0.0.0";
-  app.listen(port, host, () => console.log(`Cravix API listening on http://${host}:${port}`));
+  app.listen(port, host, () => console.log(`Cravixe API listening on http://${host}:${port}`));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   start().catch((error) => {
-    console.error("Unable to start Cravix API.", error);
+    console.error("Unable to start Cravixe API.", error);
     process.exitCode = 1;
   });
 }

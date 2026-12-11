@@ -42,7 +42,7 @@ export async function sendOTPViaSNS(phoneNumber) {
     
     // Send SMS
     const message = await client.messages.create({
-      body: `Your Cravix verification code is: ${otp}. This code will expire in 10 minutes.`,
+      body: `Your Cravixe verification code is: ${otp}. This code will expire in 10 minutes.`,
       from: process.env.TWILIO_PHONE_NUMBER,
       to: formattedPhone,
     });

@@ -22,9 +22,9 @@ export default function AppShell() {
     <div className="app">
       <div className="announcement"><span className="announcement-spark">✦</span> Made for campus. Delivered by your local favourites. <b>Delivery is always free.</b></div>
       <header className="site-header">
-        <Link className="brand" to="/" aria-label="Cravix home">
+        <Link className="brand" to="/" aria-label="Cravixe home">
           <span className="brand-icon"><img src="/cravix-logo.jpeg" alt="" /></span>
-          <span>Cr<span className="brand-highlight">avix</span><small>YOUR CAMPUS, YOUR CRAVINGS</small></span>
+          <span>Cr<span className="brand-highlight">avixe</span><small>YOUR CAMPUS, YOUR CRAVINGS</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => <NavLink key={link.to} end={link.to === "/"} to={link.to}>{link.label}</NavLink>)}
@@ -42,7 +42,7 @@ export default function AppShell() {
         <b className="cart-floating-total">₹{total.toLocaleString("en-IN")}</b>
         <span className="cart-floating-action">View cart <span aria-hidden="true">→</span></span>
       </Link>}
-      <footer className="site-footer"><Link className="footer-brand" to="/">Cravix<span>®</span></Link><span>Good food, closer to home.</span><span><Link className="footer-admin-link" to="/photo-credits">Photo credits</Link> · <Link className="footer-admin-link" to="/restaurant/login">Restaurant owner login</Link>{access.admin && <> · <Link className="footer-admin-link" to="/admin">Platform admin</Link></>}</span></footer>
+      <footer className="site-footer"><Link className="footer-brand" to="/">Cravixe<span>®</span></Link><span>Good food, closer to home.</span><span><Link className="footer-admin-link" to="/photo-credits">Photo credits</Link> · <Link className="footer-admin-link" to="/restaurant/login">Restaurant owner login</Link>{access.admin && <> · <Link className="footer-admin-link" to="/admin">Platform admin</Link></>}</span></footer>
       <nav className={`mobile-nav${access.admin ? " mobile-nav-admin" : ""}`} aria-label="Mobile navigation">
         <NavLink end to="/"><span>⌂</span>Home</NavLink>
         <NavLink to="/restaurants"><span>⌕</span>Explore</NavLink>

@@ -1,6 +1,6 @@
-# Firebase AI Agent Prompt - Cravix
+# Firebase AI Agent Prompt - Cravixe
 
-Build the complete SQL database and Firebase integration for **Cravix**, a mobile-first campus food ordering application.
+Build the complete SQL database and Firebase integration for **Cravixe**, a mobile-first campus food ordering application.
 
 ## Project context
 
@@ -19,7 +19,7 @@ Inspect the existing server and schema files before making changes. Preserve cur
 
 ## App purpose
 
-Cravix connects campus students with nearby restaurants. Students browse restaurants and menus, manage a cart, place orders, receive status updates, and view order history. Restaurant owners manage menus and orders, track earnings, and request payouts. Staff and admins manage operational activity and payouts.
+Cravixe connects campus students with nearby restaurants. Students browse restaurants and menus, manage a cart, place orders, receive status updates, and view order history. Restaurant owners manage menus and orders, track earnings, and request payouts. Staff and admins manage operational activity and payouts.
 
 ## User roles
 

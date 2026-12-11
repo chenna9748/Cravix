@@ -300,15 +300,15 @@ export default function LoginPage({ owner = false, register = false }) {
     <main className="login-page">
       <section className="login-card">
         <div className="login-logo-section">
-          <div className="login-mark"><img src="/cravix-logo.jpeg" alt="Cravix" /></div>
-          <span className="login-logo-text">Cravix</span>
+          <div className="login-mark"><img src="/cravix-logo.jpeg" alt="Cravixe" /></div>
+          <span className="login-logo-text">Cravixe</span>
         </div>
         {!owner && <div className="auth-mode-tabs" role="tablist" aria-label="Account options">
           <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? "active" : ""} disabled={isSendingCode || isVerifyingCode} onClick={() => switchMode("login")}>Log in</button>
           <button type="button" role="tab" aria-selected={mode === "signup"} className={mode === "signup" ? "active" : ""} disabled={isSendingCode || isVerifyingCode} onClick={() => switchMode("signup")}>Sign up</button>
         </div>}
-        <p className="eyebrow">{owner ? "CRAVIX RESTAURANT PARTNERS" : "CAMPUS FOOD, MADE PERSONAL"}</p>
-        <h1>{register ? <>Register your<br /><em>restaurant.</em></> : owner ? <>Restaurant<br /><em>owner login.</em></> : mode === "signup" ? <>Welcome to<br /><em>Cravix.</em></> : <>Welcome<br /><em>back.</em></>}</h1>
+        <p className="eyebrow">{owner ? "CRAVIXE RESTAURANT PARTNERS" : "CAMPUS FOOD, MADE PERSONAL"}</p>
+        <h1>{register ? <>Register your<br /><em>restaurant.</em></> : owner ? <>Restaurant<br /><em>owner login.</em></> : mode === "signup" ? <>Welcome to<br /><em>Cravixe.</em></> : <>Welcome<br /><em>back.</em></>}</h1>
         <p>{register ? "Choose the campus your restaurant serves. Add your menu and open your restaurant after signing up." : owner ? "Sign in with the phone number assigned to your restaurant." : mode === "signup" ? "Create your student account to explore campus restaurants and order." : "Log in securely with a code sent to your verified mobile number."}</p>
         {mode === "signup" ? (
           signupStep === "details" ? (
@@ -364,7 +364,7 @@ export default function LoginPage({ owner = false, register = false }) {
             <button className="auth-secondary-button" type="button" disabled={isVerifyingCode} onClick={() => { setLoginConfirmation(null); setVerificationCode(""); setLoginStep("details"); setError(""); }}>Change number or request another code</button>
           </form>
         )}
-        <small className="login-demo-note">{owner ? (firebasePhoneAuthConfigured ? "Phone OTP is verified by Firebase. Restaurant details and orders are stored by the Cravix backend." : "Firebase phone verification and backend configuration are required before continuing.") : "Phone OTP is verified by Twilio. Student profiles, menus and orders are stored by the Cravix backend."}</small>
+        <small className="login-demo-note">{owner ? (firebasePhoneAuthConfigured ? "Phone OTP is verified by Firebase. Restaurant details and orders are stored by the Cravixe backend." : "Firebase phone verification and backend configuration are required before continuing.") : "Phone OTP is verified by Twilio. Student profiles, menus and orders are stored by the Cravixe backend."}</small>
         {owner && !register && <Link className="auth-interface-link" to="/restaurant/signup">New restaurant? Sign up →</Link>}
         {register && <Link className="auth-interface-link" to="/restaurant/login">Already registered? Restaurant login →</Link>}
         <Link className="auth-interface-link" to={owner ? "/login" : "/restaurant/login"}>{owner ? "← Customer login or sign up" : "Restaurant owner? Log in →"}</Link>

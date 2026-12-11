@@ -1179,7 +1179,7 @@ button { cursor: pointer; }
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Cravix visual system: premium orange, white and warm neutral interface */
+/* Cravixe visual system: premium orange, white and warm neutral interface */
 :root {
   --paper: #FFFFFF;
   --white: #FFFFFF;

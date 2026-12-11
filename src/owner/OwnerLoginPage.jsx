@@ -21,8 +21,8 @@ export default function OwnerLoginPage() {
   if (access.owner) return <Navigate to="/restaurant/dashboard" replace />;
 
   return <main className="login-page"><section className="login-card">
-    <div className="login-mark"><img src="/cravix-logo.jpeg" alt="Cravix" /></div>
-    <p className="eyebrow">CRAVIX RESTAURANT PARTNERS</p>
+    <div className="login-mark"><img src="/cravix-logo.jpeg" alt="Cravixe" /></div>
+    <p className="eyebrow">CRAVIXE RESTAURANT PARTNERS</p>
     <h1>Restaurant <em>access needed.</em></h1>
     <p>Your current account is not assigned to a restaurant. Ask an administrator to assign it, or sign out and use an assigned account.</p>
     {error && <p className="login-error" role="alert">{error}</p>}

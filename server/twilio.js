@@ -26,7 +26,7 @@ export async function sendOTP(phoneNumber) {
     // Send SMS via Twilio
     console.log(`[twilio.sendOTP] Sending SMS via Twilio...`);
     const message = await client.messages.create({
-      body: `Your Cravix verification code is: ${otp}. This code will expire in 10 minutes.`,
+      body: `Your Cravixe verification code is: ${otp}. This code will expire in 10 minutes.`,
       from: TWILIO_PHONE,
       to: formattedPhone,
     });
