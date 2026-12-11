@@ -1,13 +1,24 @@
 import { Pool } from "pg";
 
 export function createDatabasePool(connectionString) {
-  const config = { connectionString };
-  
-  // Disable SSL certificate verification for self-signed certificates
-  // This is needed for Supabase/Render deployments
-  if (connectionString && connectionString.includes("sslmode=")) {
-    config.ssl = { rejectUnauthorized: false };
+  if (!connectionString) {
+    throw new Error("DATABASE_URL is required");
   }
+  
+  // For Render/cloud environments with self-signed certs, disable certificate verification
+  // Remove Windows file paths from connection string (they won't work on Linux)
+  let cleanedUrl = connectionString;
+  if (cleanedUrl.includes("sslrootcert=")) {
+    // Remove the sslrootcert parameter - it contains Windows paths that won't work on Render
+    cleanedUrl = cleanedUrl.replace(/&sslrootcert=[^&]*/, "").replace(/\?sslrootcert=[^&]*/, "?");
+    cleanedUrl = cleanedUrl.replace(/\?$/, ""); // Remove trailing ?
+  }
+  
+  const config = { connectionString: cleanedUrl };
+  
+  // Always disable SSL verification for self-signed certificates
+  // This is safe for private database connections
+  config.ssl = { rejectUnauthorized: false };
   
   const pool = new Pool(config);
   pool.on("error", (error) => {
