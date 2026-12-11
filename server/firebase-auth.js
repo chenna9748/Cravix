@@ -8,6 +8,7 @@ function firebaseAdminApp() {
   if (getApps().length) return getApp();
 
   const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+  const credentialsJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   const projectId = process.env.FIREBASE_PROJECT_ID;
   
   if (!projectId) {
@@ -16,7 +17,19 @@ function firebaseAdminApp() {
 
   const options = { projectId };
   
-  if (credentialsPath) {
+  // Try to load from JSON environment variable first (for Render/cloud deployments)
+  if (credentialsJson) {
+    try {
+      const serviceAccount = JSON.parse(credentialsJson);
+      options.credential = cert(serviceAccount);
+      console.log("[firebase-auth] Firebase service account loaded from FIREBASE_SERVICE_ACCOUNT_JSON");
+    } catch (error) {
+      console.warn("[firebase-auth] Could not parse FIREBASE_SERVICE_ACCOUNT_JSON:", error.message);
+    }
+  }
+  
+  // Fallback to file path (for local development)
+  if (credentialsPath && !options.credential) {
     try {
       const credentialsContent = readFileSync(credentialsPath, "utf8");
       const serviceAccount = JSON.parse(credentialsContent);
